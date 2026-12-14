@@ -4,7 +4,7 @@
 
 **A real video editor inside GTA — cameras, actors, effects, titles and sound on one timeline, edited together.**
 
-![version](https://img.shields.io/badge/version-0.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.4.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -52,7 +52,7 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
 ## Requirements
 
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.15.0
+- bxnde-bridge >= 0.16.0
 
 ## Installation
 
