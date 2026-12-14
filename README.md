@@ -4,7 +4,7 @@
 
 **A real video editor inside GTA — cameras, actors, effects, titles and sound on one timeline, edited together.**
 
-![version](https://img.shields.io/badge/version-0.2.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -29,11 +29,19 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
 - **Audio**: music / sound tracks (https links or a server library) with fades and volume, in sync with the playhead
 - **Live collaboration**: several players edit one project at once, see each other's playhead, selection and camera
 - **Output**: Rockstar Editor recording, clean full screen preview (for OBS), play the project as a cutscene for players nearby or from code
-- **Tutorial**: a guided tour on the first open that walks through the browser and every part of the editor
+- **Tutorial**: a step-by-step guide on every open (or only the first, or off) through the browser and every part of the
+  editor; task steps only move on when the player really did them, and it continues where it was left
+- **Faction templates**: trailers built from the server's own data: police, sheriff, EMS, mechanic shops, restaurants and
+  crime organisations (garages, vehicles, helicopters, locations), with matching music, lights and particles
+- **AI voice (ElevenLabs)**: your own subscription and cloned voices: speech with subtitles, sound effects and music,
+  straight onto the timeline (music ducks under the voice); daily character limit and access in the settings panel
+- **Media library**: upload your own audio, images and video from your PC, share them with other editors, per-player
+  and total storage limits
+- **Particles and lights**: real GTA particle effects, emergency lights, spotlights and 3D screen particles
 - **Sample projects**: a 60 second server trailer, a night pursuit, a street race, a dawn raid and a car commercial
   (built at the airport or in front of the player), plus location films on Del Perro Pier and Legion Square; cut on
   the beat with speed ramps, transitions, kinetic titles, their own score and sound effects
-- **Built-in sounds**: 10 music tracks and 33 sound effects made for the script (no licence issues), with preview
+- **Built-in sounds**: 21 music tracks, 71 sound effects and 8 ambiences, all CC0 (public domain, see `SOUNDS.md`), loudness balanced, with preview
 - **Help while working**: Help drawer (F1), a tip bar for the current selection, labelled tools with their keys
 - **Motion graphics**: lower thirds, kickers, tags, outline and logo titles with punch / glitch / wipe / tracking
   animations; whip, glitch, light leak, strobe, scanline and viewfinder effects
@@ -44,7 +52,7 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
 ## Requirements
 
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.9.0
+- bxnde-bridge >= 0.15.0
 
 ## Installation
 
@@ -55,9 +63,10 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
    ensure bxnde-bridge
    ensure bxnde-cinematic
    ```
+   Optional, for the AI voice: `set bxnde_cinematic_elevenlabs "sk_..."` (your ElevenLabs API key; it stays on the server).
 3. In game: `/cinematicconfig` (settings), `/cinematic` (studio), `/cinematiclight` (simple editor).
 
-No SQL import is needed, the `bxnde_cinematic_settings` and `bxnde_cinematic_projects` tables are created automatically.
+No SQL import is needed, the `bxnde_cinematic_settings`, `bxnde_cinematic_projects`, `bxnde_cinematic_media`, `bxnde_cinematic_media_parts` and `bxnde_cinematic_voice_usage` tables are created automatically.
 
 ## Commands
 
