@@ -4,7 +4,7 @@
 
 **A real video editor inside GTA — cameras, actors, effects, titles and sound on one timeline, edited together.**
 
-![version](https://img.shields.io/badge/version-0.4.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.4.6-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -174,6 +174,10 @@ AddEventHandler('bxnde-cinematic:client:cutsceneStarted', function() end)
 AddEventHandler('bxnde-cinematic:client:cutsceneEnded', function() end)
 AddEventHandler('bxnde-cinematic:client:rendered', function(projectId, from, to) end)   -- Rockstar Editor clip saved
 ```
+
+## Update check
+
+A few seconds after start the resource asks the bxnde store for its newest version and prints the answer in the server console (up to date, or the versions and changes you are missing with the download link). Only the resource name and the running version are sent. Turn it off for every bxnde resource with `set bxnde_versioncheck 0`.
 
 ---
 
