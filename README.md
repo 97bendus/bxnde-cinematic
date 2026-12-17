@@ -4,7 +4,7 @@
 
 **A real video editor inside GTA — cameras, actors, effects, titles and sound on one timeline, edited together.**
 
-![version](https://img.shields.io/badge/version-0.4.6-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.4.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -50,23 +50,38 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
 - English and Hungarian
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.16.0
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core (or none, for the standalone parts)
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-cinematic` folder in your resources.
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-cinematic` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-cinematic`. Keep the folder name `bxnde-cinematic`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-cinematic
+   set bxnde_cinematic_elevenlabs "sk_..."   # optional: ElevenLabs API key for the AI voice, stays on the server
    ```
-   Optional, for the AI voice: `set bxnde_cinematic_elevenlabs "sk_..."` (your ElevenLabs API key; it stays on the server).
-3. In game: `/cinematicconfig` (settings), `/cinematic` (studio), `/cinematiclight` (simple editor).
+5. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-cinematic.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
+   ```
+   Who can do what is then set in game. Locked out? Server console: `bxnde-cinematic:resetperms`.
+6. **Start the server.** No SQL import: the `bxnde_cinematic_*` tables are created automatically. The console shows `[bxnde-cinematic] started (v0.4.7)`.
+7. **Set it up in game**:
+   - `/cinematicconfig`: settings, permissions, voice.
+   - `/cinematic` opens the studio, `/cinematiclight` the simple editor.
 
-No SQL import is needed, the `bxnde_cinematic_settings`, `bxnde_cinematic_projects`, `bxnde_cinematic_media`, `bxnde_cinematic_media_parts` and `bxnde_cinematic_voice_usage` tables are created automatically.
+**Updating**: download the new version, replace the `bxnde-cinematic` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
