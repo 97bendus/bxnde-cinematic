@@ -4,7 +4,7 @@
 
 **A real video editor inside GTA — cameras, actors, effects, titles and sound on one timeline, edited together.**
 
-![version](https://img.shields.io/badge/version-0.4.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.5.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -94,9 +94,29 @@ Cinematic Studio for FiveM: a real video editor in game. Multi-track timeline, k
 
 ## Permissions
 
-By default anyone with the `command` ACE can open the panel; this can be changed on the panel. The `bxnde-cinematic.admin` ACE always has access.
+Every action has its own rule on the **Permissions** page of the panel: ACE permissions, framework groups and jobs (`police` = every grade, `police:2` = grade 2 and up). A player matching any part of a rule may do the action. By default every rule allows the `command` ACE (older single rules are copied to every action on the first start).
 
-Studio access is set on the **Access** page: everyone, or only the listed ACEs / framework groups. Panel admins always have access.
+| Action | What it allows |
+|---|---|
+| `config` | Open and save the settings window. |
+| `voice` | Use the AI voice, set the key and narration. |
+| `moderate` | Manage the projects and media of others, without limits. |
+
+The `bxnde-cinematic.admin` ACE and the server console may always do everything. `bxnde-cinematic:resetperms` (server console) restores the defaults.
+
+```
+add_ace group.admin bxnde-cinematic.admin allow
+```
+
+## Security
+
+Every request from a client is checked by the server before it runs (settings on the **Security** page):
+
+- session token per player on every callback and server event
+- rate limit per player and smallest gap per request type (spam)
+- payload checks: types, size, nesting, numbers
+- unknown requests, wrong tokens and actions without any permission are violations
+- violations are logged to the console, fire `bxnde-cinematic:server:violation` (src, kind, detail, count) and the `OnSecurityViolation` hook, and kick the player after a number of them (default 5 in 10 minutes)
 
 ## Editor shortcuts
 
@@ -128,6 +148,8 @@ Studio access is set on the **Access** page: everyone, or only the listed ACEs /
 ## Customisation
 
 `client/custom.lua` and `server/custom.lua` are not escrowed. Returning `false` from a `Can*` hook cancels the action.
+
+- `Custom.OnSecurityViolation(src, kind, detail, count)` (server): after a security violation (kind: `token`, `rate`, `payload`, `unknown`, `permission`).
 
 ## Server exports
 
